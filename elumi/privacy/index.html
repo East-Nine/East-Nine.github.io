@@ -11,6 +11,7 @@
   a { color: inherit; text-underline-offset: 3px; }
   h1 { font-size: 28px; line-height: 1.35; margin: 24px 0 8px; padding-bottom: 16px; border-bottom: 2px solid #1a1a1a; }
   h2 { font-size: 19px; line-height: 1.4; margin: 40px 0 8px; }
+  h3 { font-size: 16px; line-height: 1.5; margin: 20px 0 4px; }
   p, ul { margin: 8px 0; }
   ul { padding-inline-start: 22px; }
   .scroll { overflow-x: auto; margin: 12px 0; }
@@ -33,6 +34,7 @@
   <li>입력한 이름과 생년월일시는 이용자의 기기에 저장되며, 운영자에게 전송되지 않습니다.</li>
   <li>회원 가입이 없고, 운영자는 이용자 정보를 모으는 서버를 두지 않습니다.</li>
   <li>앱에는 Google 광고가 있으며, Google이 광고에 필요한 기기 정보를 수집합니다.</li>
+  <li>앱을 개선하기 위해 Google Firebase로 오류 기록과 이용 통계를 수집합니다. 이름, 생년월일시, 사주 결과는 포함하지 않습니다.</li>
 </ul>
 
 <h2>1. 기기에 저장되는 정보</h2>
@@ -47,7 +49,8 @@
 <p>기기의 백업 기능을 켜 두었다면 이 정보가 이용자 본인의 Google 또는 Apple 계정에 백업될 수 있습니다. 백업은 기기 설정에서 끌 수 있으며, 운영자는 백업 내용을 볼 수 없습니다.</p>
 <p>다른 사람의 정보를 입력할 때는 그 사람의 동의를 받아 주세요. 실명 대신 별칭을 써도 됩니다.</p>
 
-<h2>2. 광고를 위해 Google이 수집하는 정보</h2>
+<h2>2. Google 서비스가 수집하는 정보</h2>
+<h3>광고: Google AdMob</h3>
 <p>앱은 Google AdMob으로 광고를 보여 줍니다. 이때 AdMob이 다음 정보를 자동으로 수집합니다.</p>
 <ul>
   <li>IP 주소(대략적인 위치를 추정하는 데 쓰일 수 있음)</li>
@@ -58,17 +61,26 @@
 <p>이 정보는 광고 제공과 성과 측정, 부정 이용 방지에 쓰입니다. 앱은 맞춤형이 아닌 광고만 요청합니다. 맞춤형이 아닌 광고도 노출 횟수 조절과 부정 이용 방지를 위해 기기 식별자를 사용할 수 있습니다.</p>
 <p>Google의 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites">Google이 파트너 앱의 정보를 사용하는 방법</a>과 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>에서 볼 수 있습니다.</p>
 
+<h3>앱 개선: Google Firebase</h3>
+<p>앱은 Firebase Crashlytics와 Google Analytics for Firebase로 다음 정보를 수집합니다.</p>
+<ul>
+  <li>오류가 난 위치와 시각, 기기 모델, 운영체제와 앱 버전</li>
+  <li>연 화면과 누른 버튼. 어떤 궁합 관계와 표시 언어를 골랐는지도 알 수 있습니다.</li>
+  <li>앱을 설치할 때마다 새로 만들어지는 식별자, 광고 ID, IP 주소로 추정한 대략적인 지역</li>
+</ul>
+<p>이 정보는 오류를 고치고 자주 쓰는 기능을 파악하는 데만 씁니다. 이름, 생년월일시, 성별, 사주와 운세 결과는 보내지 않으며, 맞춤형 광고에도 쓰지 않습니다. 유럽경제지역, 영국, 스위스에서는 이용 통계를 수집하지 않고 오류 기록만 수집합니다.</p>
+
 <h2>3. 제3자 제공과 국외 이전</h2>
-<p>운영자는 이용자가 입력한 정보를 누구에게도 제공하지 않습니다. 광고와 관련된 정보는 다음과 같이 국외에서 처리됩니다.</p>
+<p>운영자는 이용자가 입력한 정보를 누구에게도 제공하지 않습니다. 2항의 정보는 다음과 같이 국외에서 처리됩니다.</p>
 <div class="scroll"><table>
 <tbody>
 <tr><th>받는 자</th><td>Google LLC 및 그 계열사 (<a href="https://support.google.com/policies/contact/general_privacy_form">개인정보 문의</a>)</td></tr>
 <tr><th>국가</th><td>미국 등 Google의 서버가 있는 국가</td></tr>
 <tr><th>항목</th><td>2항에 적은 정보</td></tr>
-<tr><th>시점과 방법</th><td>광고를 요청하고 표시할 때 암호화된 통신으로 전송</td></tr>
-<tr><th>목적</th><td>광고 제공과 성과 측정, 부정 이용 방지</td></tr>
-<tr><th>보유 기간</th><td><a href="https://policies.google.com/technologies/retention">Google의 데이터 보관 정책</a>에 따름</td></tr>
-<tr><th>거부 방법</th><td>5항의 방법으로 광고 ID 삭제 또는 동의 변경. 거부해도 앱의 모든 기능을 쓸 수 있습니다.</td></tr>
+<tr><th>시점과 방법</th><td>광고를 요청하고 표시할 때, 앱을 이용할 때, 오류가 났을 때 암호화된 통신으로 전송</td></tr>
+<tr><th>목적</th><td>광고 제공과 성과 측정, 부정 이용 방지, 오류 수정과 앱 개선</td></tr>
+<tr><th>보유 기간</th><td><a href="https://policies.google.com/technologies/retention">Google의 데이터 보관 정책</a>에 따름. 오류 기록은 90일, 이용 통계는 최대 14개월</td></tr>
+<tr><th>거부 방법</th><td>광고: 5항의 방법으로 광고 ID 삭제 또는 동의 변경. 거부해도 앱의 모든 기능을 쓸 수 있습니다. 오류 기록과 이용 통계: 앱 안에서 끌 수 없으며, 앱을 삭제하면 수집이 멈춥니다.</td></tr>
 </tbody></table></div>
 
 <h2>4. 보관과 삭제</h2>
@@ -86,13 +98,13 @@
 </ul>
 
 <h2>6. 유럽 이용자를 위한 안내</h2>
-<p>유럽경제지역, 영국, 스위스에서 광고를 위해 기기에 정보를 저장하거나 읽는 근거는 이용자의 동의입니다. 동의는 언제든 철회할 수 있으며, 철회 전의 처리에는 영향을 주지 않습니다. 이용자는 열람, 정정, 삭제, 처리 제한, 이동, 반대를 요청할 수 있고, 거주 국가의 개인정보 감독기관에 민원을 낼 수 있습니다.</p>
+<p>유럽경제지역, 영국, 스위스에서 광고를 위해 기기에 정보를 저장하거나 읽는 근거는 이용자의 동의입니다. 동의는 언제든 철회할 수 있으며, 철회 전의 처리에는 영향을 주지 않습니다. 오류 기록은 앱을 안정적으로 제공하기 위한 정당한 이익을 근거로 수집하며, 이용자는 이에 반대할 수 있습니다. 이용자는 열람, 정정, 삭제, 처리 제한, 이동, 반대를 요청할 수 있고, 거주 국가의 개인정보 감독기관에 민원을 낼 수 있습니다.</p>
 
 <h2>7. 아동</h2>
 <p>앱은 만 14세 미만(유럽은 만 16세 미만) 아동을 대상으로 하지 않습니다. 아동의 정보가 전달되었다고 생각되면 아래 연락처로 알려 주세요.</p>
 
 <h2>8. 안전 조치</h2>
-<p>입력한 정보는 다른 앱이 접근할 수 없는 앱 전용 저장 공간에 보관됩니다. 광고 관련 통신은 암호화됩니다. 기기의 화면 잠금을 사용하면 더 안전합니다.</p>
+<p>입력한 정보는 다른 앱이 접근할 수 없는 앱 전용 저장 공간에 보관됩니다. Google 서비스와의 통신은 암호화됩니다. 기기의 화면 잠금을 사용하면 더 안전합니다.</p>
 
 <h2>9. 문의</h2>
 <p>개인정보 보호책임자: 이동구<br>이메일: <a href="mailto:nuclomu@gmail.com">nuclomu@gmail.com</a></p>
@@ -114,6 +126,7 @@
   <li>The names and birth details you enter are stored on your device and are not sent to us.</li>
   <li>There is no sign-up, and we run no server that collects user information.</li>
   <li>The app shows Google ads, and Google collects the device information needed for them.</li>
+  <li>To improve the app, Google Firebase collects crash reports and usage statistics. These never include names, birth details or readings.</li>
 </ul>
 
 <h2>1. Information stored on your device</h2>
@@ -128,7 +141,8 @@
 <p>If device backup is turned on, this information may be backed up to your own Google or Apple account. You can turn backup off in your device settings. We cannot see your backups.</p>
 <p>Please get a person's permission before entering their details. You can use a nickname instead of a real name.</p>
 
-<h2>2. Information Google collects for ads</h2>
+<h2>2. Information Google services collect</h2>
+<h3>Ads: Google AdMob</h3>
 <p>The app shows ads through Google AdMob, which automatically collects:</p>
 <ul>
   <li>IP address, which may be used to estimate your general location</li>
@@ -139,17 +153,26 @@
 <p>It is used to deliver and measure ads and to prevent fraud. The app only requests non-personalized ads. These may still use device identifiers to limit how often an ad appears and to prevent fraud.</p>
 <p>See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
+<h3>Improving the app: Google Firebase</h3>
+<p>The app uses Firebase Crashlytics and Google Analytics for Firebase, which collect:</p>
+<ul>
+  <li>Where and when a crash happened, the device model, and the system and app versions</li>
+  <li>Screens opened and buttons tapped, including which compatibility relationship and app language were chosen</li>
+  <li>An identifier created anew with each installation, the advertising ID, and a general location estimated from the IP address</li>
+</ul>
+<p>It is used only to fix crashes and learn which features are used. Names, birth details, gender, charts and readings are never sent, and none of it is used for personalized ads. In the European Economic Area, the UK and Switzerland we collect crash reports only, not usage statistics.</p>
+
 <h2>3. Sharing and international transfers</h2>
-<p>We do not share the information you enter with anyone. Ad-related information is processed abroad as follows.</p>
+<p>We do not share the information you enter with anyone. The information in section 2 is processed abroad as follows.</p>
 <div class="scroll"><table>
 <tbody>
 <tr><th>Recipient</th><td>Google LLC and its affiliates (<a href="https://support.google.com/policies/contact/general_privacy_form">privacy contact</a>)</td></tr>
 <tr><th>Countries</th><td>The United States and other countries where Google operates servers</td></tr>
 <tr><th>Information</th><td>The information listed in section 2</td></tr>
-<tr><th>When and how</th><td>Sent over an encrypted connection when an ad is requested and shown</td></tr>
-<tr><th>Purpose</th><td>Delivering and measuring ads, and preventing fraud</td></tr>
-<tr><th>Retention</th><td>As set out in <a href="https://policies.google.com/technologies/retention">Google's retention policy</a></td></tr>
-<tr><th>How to refuse</th><td>Delete your advertising ID or change your consent as described in section 5. Every feature of the app still works.</td></tr>
+<tr><th>When and how</th><td>Sent over an encrypted connection when an ad is requested and shown, while the app is used, and after a crash</td></tr>
+<tr><th>Purpose</th><td>Delivering and measuring ads, preventing fraud, fixing crashes and improving the app</td></tr>
+<tr><th>Retention</th><td>As set out in <a href="https://policies.google.com/technologies/retention">Google's retention policy</a>. Crash reports are kept for 90 days and usage statistics for up to 14 months</td></tr>
+<tr><th>How to refuse</th><td>Ads: delete your advertising ID or change your consent as described in section 5. Every feature of the app still works. Crash reports and usage statistics: these cannot be turned off in the app, and stop when you uninstall it.</td></tr>
 </tbody></table></div>
 
 <h2>4. Storage and deletion</h2>
@@ -167,13 +190,13 @@
 </ul>
 
 <h2>6. For users in Europe</h2>
-<p>In the European Economic Area, the UK and Switzerland, the legal basis for storing or reading information on your device for ads is your consent. You can withdraw it at any time, without affecting earlier processing. You may request access, correction, deletion, restriction, portability, or object to processing, and you may complain to your local data protection authority.</p>
+<p>In the European Economic Area, the UK and Switzerland, the legal basis for storing or reading information on your device for ads is your consent. You can withdraw it at any time, without affecting earlier processing. Crash reports are collected on the basis of our legitimate interest in keeping the app working, to which you may object. You may request access, correction, deletion, restriction, portability, or object to processing, and you may complain to your local data protection authority.</p>
 
 <h2>7. Children</h2>
 <p>The app is not directed to children under 14 (under 16 in Europe). If you believe a child's information has been provided, please contact us.</p>
 
 <h2>8. Security</h2>
-<p>The information you enter is kept in storage that other apps cannot access. Ad-related traffic is encrypted. Using a screen lock on your device adds protection.</p>
+<p>The information you enter is kept in storage that other apps cannot access. Traffic to Google services is encrypted. Using a screen lock on your device adds protection.</p>
 
 <h2>9. Contact</h2>
 <p>Privacy officer: Donggu Lee<br>Email: <a href="mailto:nuclomu@gmail.com">nuclomu@gmail.com</a></p>
